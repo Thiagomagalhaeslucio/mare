@@ -36,6 +36,32 @@ Mare.sequencia = (dias, hoje = new Date()) => {
   return n;
 };
 
+// Média só dos dias em que houve registro.
+Mare.mediaDiaria = (dias) => {
+  const ativos = Object.values(dias).map(Mare.totalDia).filter((ms) => ms > 0);
+  return ativos.length ? ativos.reduce((s, ms) => s + ms, 0) / ativos.length : 0;
+};
+
+// Últimos n meses, do mais antigo ao atual.
+Mare.meses = (dias, n, hoje = new Date()) => Array.from({ length: n }, (_, i) => {
+  const inicio = new Date(hoje.getFullYear(), hoje.getMonth() - n + 1 + i, 1);
+  const prefixo = Mare.chaveDia(inicio).slice(0, 7);
+  const ms = Object.entries(dias).reduce((s, [dia, r]) => dia.startsWith(prefixo) ? s + Mare.totalDia(r) : s, 0);
+  return { inicio, ms };
+});
+
+// Últimas n semanas, começando na segunda. A semana atual vai só até hoje.
+Mare.semanas = (dias, n, hoje = new Date()) => {
+  const diaSemana = (hoje.getDay() + 6) % 7;
+  return Array.from({ length: n }, (_, s) => Array.from({ length: s === n - 1 ? diaSemana + 1 : 7 }, (_, d) => {
+    const data = Mare.somarDias(hoje, (s - n + 1) * 7 + d - diaSemana);
+    return { data, ms: Mare.totalDia(dias[Mare.chaveDia(data)]) };
+  }));
+};
+
+// Tom do mapa: 0 vazio, depois até 15 min, 30 min, 1 h e acima.
+Mare.nivel = (ms) => ms <= 0 ? 0 : ms < 900_000 ? 1 : ms < 1_800_000 ? 2 : ms < 3_600_000 ? 3 : 4;
+
 Mare.canais = (dias) => {
   const mapa = new Map();
   for (const registros of Object.values(dias))

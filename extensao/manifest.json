@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Maré",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Conta o tempo que você passa ouvindo inglês no YouTube. Tudo fica no seu navegador.",
   "browser_specific_settings": {
     "gecko": {

@@ -13,9 +13,21 @@
     <header><img src="icone.svg" alt="" width="28" height="28"><h1>Maré</h1></header>
 
     <dl id="numeros">
-      <div><dt>Total em inglês</dt><dd id="geral"></dd></div>
+      <div><dt>Hoje</dt><dd id="hoje"></dd></div>
+      <div><dt>Semana</dt><dd id="semana"></dd></div>
+      <div><dt>Mês</dt><dd id="mes"></dd></div>
+      <div><dt>Total</dt><dd id="geral"></dd></div>
+      <div><dt>Média por dia ativo</dt><dd id="media"></dd></div>
       <div><dt>Sequência</dt><dd id="sequencia"></dd></div>
     </dl>
+
+    <section>
+      <div class="topo">
+        <h2>Atividade</h2>
+        <p id="legenda" class="suave">Menos <i data-nivel="0"></i><i data-nivel="1" title="até 15min"></i><i data-nivel="2" title="15 a 30min"></i><i data-nivel="3" title="30min a 1h"></i><i data-nivel="4" title="mais de 1h"></i> Mais</p>
+      </div>
+      <div id="mapa" role="img"></div>
+    </section>
 
     <section>
       <div class="topo">
@@ -29,10 +41,16 @@
       <div id="grafico"></div>
     </section>
 
-    <section>
-      <h2>Canais mais assistidos</h2>
-      <ol id="canais"></ol>
-    </section>
+    <div id="dupla">
+      <section>
+        <h2>Últimos meses</h2>
+        <ol id="meses" class="ranking"></ol>
+      </section>
+      <section>
+        <h2>Canais mais assistidos</h2>
+        <ol id="canais" class="ranking"></ol>
+      </section>
+    </div>
 
     <section>
       <h2>Registros</h2>

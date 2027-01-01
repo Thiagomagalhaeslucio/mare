@@ -24,7 +24,7 @@ Maré checks, in order:
 - Only while playing with sound. Paused, muted, buffering and ads are ignored.
 - Background tabs count. Two tabs playing at once are never counted twice.
 
-The dashboard shows hours per day, streak and top channels. You can fix or delete entries, and export or import a JSON backup.
+The dashboard shows totals, a 26-week activity map, hours per day, recent months, streak and top channels. You can fix or delete entries, and export or import a JSON backup.
 
 ## Privacy and security
 

@@ -2,7 +2,9 @@ import { el, pedir } from "./lib/tela.js";
 
 const $ = (id) => document.getElementById(id);
 const dataCurta = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit" });
+const mesCurto = new Intl.DateTimeFormat("pt-BR", { month: "short" });
 const dataLonga = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const nomeMes = (d) => mesCurto.format(d).replace(".", "");
 let dados = { dias: {}, regras: {} };
 let periodo = 30;
 let diasVisiveis = 7;
@@ -38,13 +40,33 @@ function desenharGrafico() {
   );
 }
 
-function desenharCanais() {
-  const lista = Mare.canais(dados.dias).slice(0, 10);
-  $("canais").replaceChildren(...(lista.length ? lista.map((c) => el("li", {},
-    el("span", { className: "corta", textContent: c.canal || "Canal sem nome" }),
-    el("span", { textContent: Mare.formatar(c.ms) }),
-    el("i", { style: `width:${c.ms / lista[0].ms * 100}%` }),
-  )) : [vazio("Nenhum canal ainda. Assista a um vídeo em inglês com a aba tocando.")]));
+function desenharMapa() {
+  const semanas = Mare.semanas(dados.dias, 26);
+  const ativos = semanas.flat().filter((d) => d.ms > 0).length;
+  $("mapa").setAttribute("aria-label", `${ativos} ${ativos === 1 ? "dia" : "dias"} com inglês nas últimas 26 semanas. Os valores de cada dia estão em Registros.`);
+  $("mapa").replaceChildren(...semanas.map((dias, i) => {
+    const coluna = el("div", {}, ...dias.map(({ data, ms }) => el("span", {},
+      el("i", { "data-nivel": Mare.nivel(ms) }),
+      el("b", { textContent: `${dataCurta.format(data)}: ${ms ? Mare.formatar(ms) : "nada"}` }))));
+    // Nome do mês na semana em que ele começa; na última coluna não caberia.
+    const primeiro = dias.find((d) => d.data.getDate() === 1);
+    if (primeiro && i < semanas.length - 1) coluna.append(el("small", { textContent: nomeMes(primeiro.data) }));
+    return coluna;
+  }));
+}
+
+const linhasRanking = (itens) => {
+  const maior = Math.max(...itens.map((x) => x.ms));
+  return itens.map((x) => el("li", {},
+    el("span", { className: "corta", textContent: x.nome }),
+    el("span", { className: x.ms ? "" : "suave", textContent: x.ms ? Mare.formatar(x.ms) : "nada" }),
+    x.ms ? el("i", { style: `width:${x.ms / maior * 100}%` }) : null));
+};
+
+function desenharRankings() {
+  $("meses").replaceChildren(...linhasRanking(Mare.meses(dados.dias, 6).map((m) => ({ nome: nomeMes(m.inicio), ms: m.ms }))));
+  const canais = Mare.canais(dados.dias).slice(0, 6).map((c) => ({ nome: c.canal || "Canal sem nome", ms: c.ms }));
+  $("canais").replaceChildren(...(canais.length ? linhasRanking(canais) : [vazio("Nenhum canal ainda. Assista a um vídeo em inglês com a aba tocando.")]));
 }
 
 function linhaRegistro(dia, id, r) {
@@ -96,9 +118,11 @@ function desenharRegras() {
 async function carregar() {
   dados = await pedir("dados");
   const n = Mare.sequencia(dados.dias);
-  $("geral").textContent = Mare.formatar(Mare.totais(dados.dias).geral);
+  const totais = Mare.totais(dados.dias);
+  for (const k of ["hoje", "semana", "mes", "geral"]) $(k).textContent = Mare.formatar(totais[k]);
+  $("media").textContent = Mare.formatar(Mare.mediaDiaria(dados.dias));
   $("sequencia").textContent = n === 1 ? "1 dia" : `${n} dias`;
-  desenharGrafico(); desenharCanais(); desenharRegras();
+  desenharMapa(); desenharGrafico(); desenharRankings(); desenharRegras();
   if (!editando) desenharRegistros();
 }
 

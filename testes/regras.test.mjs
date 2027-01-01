@@ -45,3 +45,18 @@ test("backup inválido é recusado", () => {
   assert.throws(f({ "2027-01-01": { [V]: reg(-1) } }));
   assert.throws(f({ "2027-01-01": { [V]: reg("9") } }));
 });
+test("média conta só dias ativos", () => {
+  assert.equal(M.mediaDiaria({ "2027-01-01": { [V]: reg(100) }, "2026-12-01": { [V]: reg(300) }, "2026-12-02": { [V]: reg(0) } }), 200);
+  assert.equal(M.mediaDiaria({}), 0);
+});
+test("meses atravessam o ano, inclusive a partir do dia 31", () => {
+  const m = M.meses({ "2026-12-31": { [V]: reg(5) }, "2027-01-01": { [V]: reg(7) } }, 3, new Date(2027, 0, 31));
+  assert.deepEqual(m.map((x) => [M.chaveDia(x.inicio), x.ms]), [["2026-11-01", 0], ["2026-12-01", 5], ["2027-01-01", 7]]);
+});
+test("mapa: semanas de segunda a domingo, a atual até hoje", () => {
+  const s = M.semanas({ "2027-01-01": { [V]: reg(9) } }, 2, new Date(2027, 0, 1, 12));
+  assert.deepEqual(s.map((x) => x.length), [7, 5]);
+  assert.equal(M.chaveDia(s[0][0].data), "2026-12-21");
+  assert.equal(s[1][4].ms, 9);
+  assert.deepEqual([0, 1, 900000, 1800000, 3600000].map(M.nivel), [0, 1, 2, 3, 4]);
+});

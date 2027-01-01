@@ -3,7 +3,7 @@ main > * { min-width: 0; }
 header { display: flex; align-items: center; gap: 10px; }
 h1 { font-size: 20px; }
 h2 { font-size: 16px; margin-bottom: 14px; }
-#numeros { display: flex; flex-wrap: wrap; gap: 16px 56px; }
+#numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 16px; }
 #numeros dt { color: var(--suave); }
 #numeros dd { font-size: 34px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
 .topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
@@ -11,6 +11,25 @@ h2 { font-size: 16px; margin-bottom: 14px; }
 #periodos { display: flex; gap: 4px; }
 #periodos button { border-color: transparent; background: none; color: var(--suave); padding: 4px 10px; }
 #periodos button[aria-pressed="true"] { background: var(--folha); border-color: var(--linha); color: var(--tinta); }
+
+#legenda { display: flex; align-items: center; gap: 3px; font-size: 12px; }
+#legenda i { width: 11px; height: 11px; }
+#legenda i:first-child { margin-left: 5px; }
+#legenda i:last-child { margin-right: 5px; }
+#mapa { display: flex; gap: 3px; padding-bottom: 20px; }
+#mapa > div { position: relative; flex: 1; min-width: 0; display: grid; gap: 3px; align-content: start; }
+#mapa small { position: absolute; top: 100%; left: 0; padding-top: 4px; color: var(--suave); font-size: 12px; white-space: nowrap; }
+#mapa span { position: relative; }
+#mapa i { display: block; aspect-ratio: 1; }
+#mapa b { display: none; position: absolute; bottom: calc(100% + 4px); left: 0; z-index: 1; padding: 4px 8px; border: 1px solid var(--linha); border-radius: 6px; background: var(--folha); font-weight: 400; font-size: 12px; white-space: nowrap; }
+#mapa > div:nth-child(n + 14) b { left: auto; right: 0; }
+#mapa span:hover b { display: block; }
+#mapa span:hover i { outline: 2px solid var(--tinta); }
+[data-nivel] { border-radius: 3px; background: var(--linha); }
+[data-nivel="1"] { background: color-mix(in oklab, var(--mare) 35%, var(--linha)); }
+[data-nivel="2"] { background: color-mix(in oklab, var(--mare) 60%, var(--linha)); }
+[data-nivel="3"] { background: color-mix(in oklab, var(--mare) 82%, var(--linha)); }
+[data-nivel="4"] { background: var(--mare-forte); }
 
 #grafico { position: relative; height: 220px; margin: 0 0 24px 44px; }
 .guia { position: absolute; left: 0; right: 0; border-top: 1px solid var(--linha); }
@@ -26,8 +45,10 @@ h2 { font-size: 16px; margin-bottom: 14px; }
 .dia:nth-child(-n + 3) b { left: 0; }
 
 ol, ul { list-style: none; padding: 0; margin: 0; }
-#canais li { position: relative; display: flex; justify-content: space-between; gap: 16px; padding: 8px 0 10px; }
-#canais i { position: absolute; left: 0; bottom: 4px; height: 3px; border-radius: 2px; background: var(--mare); }
+#dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+#dupla > * { min-width: 0; }
+.ranking li { position: relative; display: flex; justify-content: space-between; gap: 16px; padding: 8px 0 10px; }
+.ranking i { position: absolute; left: 0; bottom: 4px; height: 3px; border-radius: 2px; background: var(--mare); }
 #registros h3 { margin: 20px 0 4px; font-size: 14px; display: flex; justify-content: space-between; }
 #registros h3:first-child { margin-top: 0; }
 .registro, #regras li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--linha); }
@@ -41,4 +62,5 @@ ol, ul { list-style: none; padding: 0; margin: 0; }
 #escolha .linha { margin-top: 10px; }
 #aviso { margin-top: 10px; color: var(--suave); }
 #aviso.erro { color: var(--erro); }
+@media (max-width: 640px) { #dupla { grid-template-columns: 1fr; } #numeros dd { font-size: 24px; } #mapa > div:nth-child(-n + 13) { display: none; } }
 @media (max-width: 560px) { .registro { flex-wrap: wrap; } .registro > div { flex-basis: 100%; } }
