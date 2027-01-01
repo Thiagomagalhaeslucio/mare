@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Maré</title>
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <section aria-live="polite">
+      <p id="situacao"><span id="ponto"></span><strong id="status">Carregando</strong></p>
+      <p id="motivo" class="suave"></p>
+    </section>
+    <section id="video" hidden>
+      <p id="titulo" class="corta"></p>
+      <p id="canal" class="suave corta"></p>
+      <div id="acoes"></div>
+    </section>
+    <dl>
+      <div><dt>Hoje</dt><dd id="hoje">0s</dd></div>
+      <div><dt>Semana</dt><dd id="semana">0s</dd></div>
+      <div><dt>Mês</dt><dd id="mes">0s</dd></div>
+    </dl>
+    <button id="painel" class="link" type="button">Abrir painel</button>
+  </main>
+  <script src="lib/dados.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

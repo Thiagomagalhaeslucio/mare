@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Maré",
+  "version": "1.0.0",
+  "description": "Conta o tempo que você passa ouvindo inglês no YouTube. Tudo fica no seu navegador.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "mare@theks.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "lib/deteccao.js",
+        "conteudo.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icone.svg",
+    "96": "icone.svg"
+  },
+  "action": {
+    "default_title": "Maré",
+    "default_popup": "popup.html",
+    "default_icon": "icone.svg"
+  },
+  "background": {
+    "scripts": [
+      "lib/dados.js",
+      "fundo.js"
+    ]
+  }
+}

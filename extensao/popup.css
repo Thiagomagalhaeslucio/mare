@@ -1,0 +1,13 @@
+body { width: 320px; background: var(--folha); }
+main { display: grid; gap: 16px; padding: 18px; }
+main > * { min-width: 0; }
+#situacao { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+#ponto { width: 9px; height: 9px; border: 2px solid var(--suave); border-radius: 50%; }
+.contando #ponto { border-color: var(--mare); background: var(--mare); }
+#video { padding-top: 14px; border-top: 1px solid var(--linha); }
+#acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#acoes:not(:empty) { margin-top: 10px; }
+dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 14px; border-top: 1px solid var(--linha); }
+dt { color: var(--suave); font-size: 12px; }
+dd { font-size: 16px; font-weight: 600; white-space: nowrap; }
+#painel { justify-self: start; }

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Maré</title>
+  <link rel="icon" href="icone.svg">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <main>
+    <header><img src="icone.svg" alt="" width="28" height="28"><h1>Maré</h1></header>
+
+    <dl id="numeros">
+      <div><dt>Total em inglês</dt><dd id="geral"></dd></div>
+      <div><dt>Sequência</dt><dd id="sequencia"></dd></div>
+    </dl>
+
+    <section>
+      <div class="topo">
+        <h2>Horas por dia</h2>
+        <div id="periodos" role="group" aria-label="Período">
+          <button type="button" data-dias="7">7 dias</button>
+          <button type="button" data-dias="30">30 dias</button>
+          <button type="button" data-dias="90">90 dias</button>
+        </div>
+      </div>
+      <div id="grafico"></div>
+    </section>
+
+    <section>
+      <h2>Canais mais assistidos</h2>
+      <ol id="canais"></ol>
+    </section>
+
+    <section>
+      <h2>Registros</h2>
+      <div id="registros"></div>
+      <button id="mais" type="button" class="link">Mostrar dias anteriores</button>
+    </section>
+
+    <section id="bloco-regras">
+      <h2>Canais marcados</h2>
+      <ul id="regras"></ul>
+    </section>
+
+    <section>
+      <h2>Backup</h2>
+      <div class="linha">
+        <button id="exportar" type="button">Exportar</button>
+        <button id="importar" type="button">Importar</button>
+        <input id="arquivo" type="file" accept=".json,application/json" hidden>
+      </div>
+      <div id="escolha" hidden>
+        <p id="resumo-backup"></p>
+        <div class="linha">
+          <button id="juntar" type="button" class="principal">Juntar aos dados atuais</button>
+          <button id="substituir" type="button">Substituir tudo</button>
+          <button id="cancelar" type="button" class="link">Cancelar</button>
+        </div>
+      </div>
+      <p id="aviso" role="status"></p>
+    </section>
+  </main>
+  <script src="lib/dados.js"></script>
+  <script type="module" src="painel.js"></script>
+</body>
+</html>

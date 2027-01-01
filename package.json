@@ -1,0 +1,14 @@
+{
+  "name": "mare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test testes/*.test.mjs",
+    "test:navegador": "sh testes/todas.sh",
+    "pacote": "mkdir -p dist && rm -f dist/mare.zip && cd extensao && zip -qr -X ../dist/mare.zip ."
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}
